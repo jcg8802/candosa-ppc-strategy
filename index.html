@@ -5,53 +5,885 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Candosa — Google Ads PPC Strategy 2026</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1923; color: #e2e8f0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
-  .card { background: #1a2740; border-radius: 16px; padding: 3rem; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid #2d3f5c; }
-  .badge { display: inline-block; background: #00A67E22; color: #00A67E; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 1.5rem; border: 1px solid #00A67E44; }
-  h1 { font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem; }
-  .sub { color: #7fa5c8; font-size: 1rem; margin-bottom: 2rem; }
-  .meta { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .meta-item { display: flex; flex-direction: column; align-items: center; }
-  .meta-value { font-size: 1.4rem; font-weight: 800; color: #00A67E; }
-  .meta-label { font-size: 10px; color: #7fa5c8; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #1A3C5E, #00A67E); color: #fff; font-size: 1rem; font-weight: 700; padding: 1rem 2rem; border-radius: 10px; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 20px rgba(0,166,126,0.3); margin-bottom: 1rem; width: 100%; justify-content: center; }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,166,126,0.4); }
-  .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .note { font-size: 11px; color: #4a6580; margin-top: 1.5rem; }
-  .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 2rem; text-align: left; }
-  .section-item { font-size: 12px; color: #7fa5c8; padding: 6px 10px; background: #0f1923; border-radius: 6px; display: flex; align-items: center; gap: 6px; }
-  .section-item span { color: #00A67E; font-weight: 700; font-size: 11px; min-width: 18px; }
+:root {
+  --blue: #1A3C5E;
+  --green: #00A67E;
+  --orange: #DD6B20;
+  --red: #E53E3E;
+  --purple: #7B1FA2;
+  --bg: #0f1923;
+  --card: #1a2740;
+  --card2: #162236;
+  --border: #2d3f5c;
+  --text: #cbd5e0;
+  --muted: #7fa5c8;
+  --white: #f0f6ff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* NAV */
+nav { position: sticky; top:0; z-index:100; background: rgba(15,25,35,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 0.75rem 2rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+nav .logo { font-weight: 800; color: var(--white); font-size: 1rem; margin-right: auto; }
+nav a { color: var(--muted); font-size: 12px; text-decoration: none; padding: 4px 8px; border-radius: 4px; transition: color 0.15s; }
+nav a:hover { color: var(--green); }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, #0f1923 0%, #1a2740 50%, #0f2218 100%); padding: 4rem 2rem; text-align: center; border-bottom: 1px solid var(--border); }
+.hero .badge { display: inline-block; background: rgba(0,166,126,0.15); color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(0,166,126,0.3); margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
+.hero h1 span { color: var(--green); }
+.hero p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; }
+.kpi-bar { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+.kpi { text-align: center; }
+.kpi-val { font-size: 2rem; font-weight: 900; color: var(--green); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.kpi-note { font-size: 10px; color: #4a6580; margin-top: 1rem; max-width: 700px; margin: 1.5rem auto 0; font-style: italic; }
+
+/* LAYOUT */
+.container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+.section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+.section-num { font-size: 3rem; font-weight: 900; color: rgba(0,166,126,0.15); line-height: 1; }
+.section-title { font-size: 1.6rem; font-weight: 800; color: var(--white); }
+.section-sub { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+hr.green { border: none; border-top: 2px solid var(--green); margin: 0.5rem 0 1.5rem; }
+
+/* CARDS */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card-title { font-weight: 800; color: var(--white); font-size: 1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem; }
+.tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; }
+.tag-red { background: rgba(229,62,62,0.15); color: var(--red); border: 1px solid rgba(229,62,62,0.3); }
+.tag-orange { background: rgba(221,107,32,0.15); color: var(--orange); border: 1px solid rgba(221,107,32,0.3); }
+.tag-gray { background: rgba(127,165,200,0.1); color: var(--muted); border: 1px solid var(--border); }
+.tag-green { background: rgba(0,166,126,0.15); color: var(--green); border: 1px solid rgba(0,166,126,0.3); }
+.card p { color: var(--text); font-size: 0.9rem; margin-bottom: 0.75rem; }
+ul.clean { list-style: none; padding: 0; }
+ul.clean li { font-size: 0.875rem; color: var(--text); padding: 3px 0 3px 1.2rem; position: relative; }
+ul.clean li::before { content: "•"; color: var(--green); position: absolute; left: 0; }
+ul.clean li.red::before { color: var(--red); }
+ul.clean li.blue::before { color: #5b9bd5; }
+
+/* TABLES */
+.tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+thead tr { background: var(--blue); color: #fff; }
+th { padding: 8px 10px; text-align: left; font-weight: 700; white-space: nowrap; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.tier1 thead tr { background: var(--green); }
+.tier2 thead tr { background: var(--blue); }
+.tier3 thead tr { background: var(--purple); }
+.stars { color: var(--green); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+.pill-exact { background: rgba(0,166,126,0.15); color: var(--green); }
+.pill-phrase { background: rgba(91,155,213,0.15); color: #5b9bd5; }
+.pill-broad { background: rgba(221,107,32,0.15); color: var(--orange); }
+
+/* RSA COPY */
+.rsa-block { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+.rsa-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 0.75rem; }
+.headline-group { margin-bottom: 1rem; }
+.hg-name { font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 0.4rem; }
+.headline { font-size: 0.85rem; background: rgba(0,166,126,0.08); border-left: 3px solid var(--green); padding: 5px 10px; margin-bottom: 4px; color: var(--white); border-radius: 0 4px 4px 0; font-family: monospace; }
+.desc { font-size: 0.85rem; background: rgba(26,60,94,0.4); border-left: 3px solid #5b9bd5; padding: 6px 10px; margin-bottom: 4px; color: var(--text); border-radius: 0 4px 4px 0; font-style: italic; }
+
+/* PHASES */
+.phase { border-left: 4px solid var(--green); padding: 1rem 1.25rem; margin-bottom: 1rem; background: var(--card); border-radius: 0 10px 10px 0; }
+.phase.blue { border-left-color: var(--blue); }
+.phase.orange { border-left-color: var(--orange); }
+.phase-title { font-weight: 800; color: var(--white); margin-bottom: 0.75rem; font-size: 1rem; }
+
+/* CALENDAR */
+.cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+.cal-month { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.cal-month.peak { border-color: rgba(229,62,62,0.4); background: rgba(229,62,62,0.05); }
+.cal-month.high { border-color: rgba(221,107,32,0.4); background: rgba(221,107,32,0.05); }
+.cal-month.low { border-color: var(--border); opacity: 0.7; }
+.cal-name { font-weight: 800; color: var(--white); font-size: 0.9rem; }
+.cal-modifier { font-size: 1.2rem; font-weight: 900; margin: 0.25rem 0; }
+.cal-modifier.up { color: var(--green); }
+.cal-modifier.down { color: var(--red); }
+.cal-modifier.base { color: var(--muted); }
+.cal-detail { font-size: 0.78rem; color: var(--muted); }
+.cal-event { font-size: 0.75rem; color: var(--orange); font-weight: 700; margin-top: 4px; }
+
+/* WEEK PLAN */
+.week { background: var(--card); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; border-left: 4px solid var(--green); }
+.week.blue { border-left-color: var(--blue); }
+.week.orange { border-left-color: var(--orange); }
+.week-title { font-weight: 800; color: var(--white); margin-bottom: 0.75rem; }
+.task { font-size: 0.85rem; color: var(--text); padding: 3px 0 3px 1.5rem; position: relative; }
+.task::before { content: "□"; color: var(--green); position: absolute; left: 0; }
+
+/* BUDGET TABLE */
+.budget-highlight { background: rgba(0,166,126,0.1) !important; font-weight: 700; }
+
+/* ALERT BOX */
+.alert { padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.875rem; }
+.alert-red { background: rgba(229,62,62,0.1); border: 1px solid rgba(229,62,62,0.3); color: #fc8181; }
+.alert-green { background: rgba(0,166,126,0.1); border: 1px solid rgba(0,166,126,0.3); color: #68d391; }
+.alert-blue { background: rgba(91,155,213,0.1); border: 1px solid rgba(91,155,213,0.3); color: #90cdf4; }
+
+/* GRID 2 COL */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } nav a { display: none; } }
+
+/* LP CARD */
+.lp-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 0.75rem; }
+.lp-url { font-family: monospace; font-size: 11px; color: var(--green); margin-bottom: 0.5rem; }
+.lp-title { font-weight: 800; color: var(--white); margin-bottom: 0.5rem; }
+
+/* CAMPAIGN TREE */
+.campaign { background: var(--card); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+.camp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.camp-name { font-weight: 800; color: var(--white); font-size: 1rem; }
+.camp-meta { font-size: 11px; color: var(--muted); }
+.adgroup { background: rgba(0,0,0,0.2); border-radius: 6px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; }
+.ag-name { font-size: 0.85rem; font-weight: 700; color: var(--green); margin-bottom: 0.4rem; }
+.kw { font-size: 0.78rem; color: var(--muted); font-family: monospace; padding: 1px 0; }
+
+/* EXT TABLE */
+.ext-row { display: grid; grid-template-columns: 160px 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; align-items: start; }
+.ext-row:last-child { border-bottom: none; }
+.ext-type { font-weight: 700; color: var(--white); }
+.ext-content { color: var(--text); }
+
+/* SCROLL TOP */
+.scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--green); color: #fff; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,166,126,0.4); }
+
+footer { text-align: center; padding: 2rem; color: #4a6580; font-size: 12px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="badge">Confidential · April 2026</div>
-  <h1>Candosa Google Ads PPC Strategy</h1>
-  <p class="sub">Complete agency-ready brief · Spain autónomos market</p>
-  <div class="meta">
-    <div class="meta-item"><div class="meta-value">10</div><div class="meta-label">Sections</div></div>
-    <div class="meta-item"><div class="meta-value">€50K</div><div class="meta-label">Target/mo</div></div>
-    <div class="meta-item"><div class="meta-value">3.0×</div><div class="meta-label">Target ROAS</div></div>
-    <div class="meta-item"><div class="meta-value">90d</div><div class="meta-label">Launch Plan</div></div>
+
+<nav>
+  <div class="logo">🦊 Candosa PPC Strategy 2026</div>
+  <a href="#competitors">01 Competitors</a>
+  <a href="#keywords">02 Keywords</a>
+  <a href="#campaigns">03 Campaigns</a>
+  <a href="#copy">04 Ad Copy</a>
+  <a href="#lps">05 Landing Pages</a>
+  <a href="#bidding">06 Bidding</a>
+  <a href="#calendar">07 Calendar</a>
+  <a href="#remarketing">08 Remarketing</a>
+  <a href="#tracking">09 Tracking</a>
+  <a href="#plan">10 Launch Plan</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Confidential · April 2026 · Spain Autónomos Market</div>
+  <h1>Candosa Google Ads<br><span>PPC Strategy 2026</span></h1>
+  <p>Complete agency-ready brief — 10 sections, everything needed to go from paused to €50K/month profitable spend.</p>
+  <div class="kpi-bar">
+    <div class="kpi"><div class="kpi-val">2.10×</div><div class="kpi-label">Current ROAS</div></div>
+    <div class="kpi"><div class="kpi-val">→</div><div class="kpi-label">&nbsp;</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#fff">3.0×</div><div class="kpi-label">Target ROAS</div></div>
+    <div class="kpi"><div class="kpi-val">€188</div><div class="kpi-label">Current CAC</div></div>
+    <div class="kpi"><div class="kpi-val">→</div><div class="kpi-label">&nbsp;</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:#fff">€140</div><div class="kpi-label">Target CAC</div></div>
+    <div class="kpi"><div class="kpi-val">90d</div><div class="kpi-label">To €50K/mo</div></div>
   </div>
-  <div class="sections">
-    <div class="section-item"><span>01</span>Competitor Intel</div>
-    <div class="section-item"><span>02</span>Keyword Strategy</div>
-    <div class="section-item"><span>03</span>Campaign Structure</div>
-    <div class="section-item"><span>04</span>Ad Copy (ES)</div>
-    <div class="section-item"><span>05</span>Landing Pages</div>
-    <div class="section-item"><span>06</span>Bidding Strategy</div>
-    <div class="section-item"><span>07</span>Seasonal Calendar</div>
-    <div class="section-item"><span>08</span>Remarketing</div>
-    <div class="section-item"><span>09</span>Conversion Tracking</div>
-    <div class="section-item"><span>10</span>90-Day Launch Plan</div>
-  </div>
-  <a href="Candosa-Google-Ads-PPC-Strategy-2026.pdf" class="btn" download>
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-    Download Full Strategy PDF
-  </a>
-  <p class="note">Prepared by JClaw · Candosa Internal · Do not distribute</p>
+  <p class="kpi-note">⚠️ Key insight: Dashboard-reported ROAS of 2.10 reflects ad-attributed leads only. With Jesús + Alejandro manual sales included, true ROAS is estimated at 4.0–4.5×. Fixing attribution is the single highest-leverage action before scaling.</p>
 </div>
+
+<div class="container">
+
+<!-- SECTION 1: COMPETITORS -->
+<div class="section" id="competitors">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div><div class="section-title">Competitor Intelligence</div><div class="section-sub">Who you're fighting for clicks and how to beat them</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="card">
+    <div class="card-title"><span class="tag tag-red">PRIMARY THREAT</span> Declarando (declarando.es)</div>
+    <p>The most aggressive Google Ads spender in the space. ISO-certified fiscal software — heavy on automation, light on human touch. This is the main competitor to beat.</p>
+    <ul class="clean">
+      <li class="red">Bids heavily on: alta autónomo, gestoría online, software autónomos, modelo 303</li>
+      <li class="red">Lead magnet: Alta de autónomo GRATIS — extremely effective hook for new registrations</li>
+      <li class="red">Messaging: "Ahorra €4,000/año", "80% automatizado", "Garantía anti-sanciones"</li>
+      <li><strong>Weakness:</strong> Pure software — no dedicated human advisor. Feels transactional and cold.</li>
+      <li><strong>Weakness:</strong> Complex onboarding, steep learning curve for non-tech autónomos.</li>
+      <li><strong>Opportunity:</strong> Win on "asesor humano incluido" + same automation. Own the human angle they ignore.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="tag tag-orange">SECONDARY THREAT</span> TaxDown (taxdown.es)</div>
+    <p>Strong on declaración de la renta (annual income tax) but weak on ongoing quarterly gestión. Subscription ~€29-49/month.</p>
+    <ul class="clean">
+      <li>Seasonal product focused on April-June IRPF — less year-round presence</li>
+      <li>Messaging: "Gestiona tu renta con IA + revisión de experto"</li>
+      <li><strong>Opportunity:</strong> Own the year-round IVA trimestral narrative TaxDown ignores entirely</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><span class="tag tag-gray">DIFFERENT CATEGORY</span> Quipu / Holded</div>
+      <p>Invoicing and accounting software — not tax advisors. Different ICP (DIY autónomos who want facturación tools).</p>
+      <ul class="clean">
+        <li>Not direct competitors for managed gestión</li>
+        <li><strong>Opportunity:</strong> Target their users who've outgrown DIY and want a real gestor</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="tag tag-green">OPPORTUNITY</span> Traditional Gestorías</div>
+      <p>gestoria.online, FAL, local gestorías. Price €50-200/month. Slow UX, opaque pricing, no tech advantage.</p>
+      <ul class="clean">
+        <li>Many autónomos stay out of inertia, not satisfaction</li>
+        <li><strong>Angle:</strong> "Tu gestoría presencial cobra €80-150/mes. Candosa, desde €XX."</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: KEYWORDS -->
+<div class="section" id="keywords">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div><div class="section-title">Keyword Strategy</div><div class="section-sub">Three-tier keyword architecture by intent, volume, and CPC (Spain, April 2026 estimates)</div></div>
+  </div>
+  <hr class="green">
+
+  <p style="margin-bottom:1rem;font-size:0.9rem;color:var(--muted)"><strong style="color:var(--white)">Tier 1</strong> — High-Intent Commercial &nbsp;|&nbsp; Bid aggressively, these convert.</p>
+  <div class="tbl-wrap">
+    <table class="tier1">
+      <thead><tr><th>Keyword (ES)</th><th>Vol/mo</th><th>Est. CPC</th><th>Match Type</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>gestoría online autónomos</td><td>3,200</td><td>€3.00–4.50</td><td><span class="pill pill-exact">Exact</span> <span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>gestoría autónomos</td><td>5,500</td><td>€2.50–4.00</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>gestor autónomos online</td><td>1,500</td><td>€3.00–4.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+        <tr><td>asesoría fiscal autónomos</td><td>2,000</td><td>€2.50–3.80</td><td><span class="pill pill-exact">Exact</span> <span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>gestoría para autónomos precio</td><td>800</td><td>€2.50–3.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+        <tr><td>mejor gestoría autónomos</td><td>600</td><td>€3.00–4.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+        <tr><td>asesoría autónomos online</td><td>1,800</td><td>€2.00–3.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>cambiar gestoría autónomos</td><td>400</td><td>€3.00–4.00</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin:1.5rem 0 1rem;font-size:0.9rem;color:var(--muted)"><strong style="color:var(--white)">Tier 2</strong> — Problem-Aware / Mid-Funnel &nbsp;|&nbsp; High volume, lower CPC, strong intent signal.</p>
+  <div class="tbl-wrap">
+    <table class="tier2">
+      <thead><tr><th>Keyword (ES)</th><th>Vol/mo</th><th>Est. CPC</th><th>Match Type</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>alta autónomo</td><td>8,000</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>darse de alta autónomo</td><td>5,000</td><td>€2.00–3.00</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>tarifa plana autónomos</td><td>3,500</td><td>€1.00–2.00</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>IVA trimestral autónomos</td><td>2,500</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>declarar IVA autónomo</td><td>2,800</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>modelo 303 autónomos</td><td>2,500</td><td>€0.80–1.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>modelo 130 autónomos</td><td>2,000</td><td>€0.80–1.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>cuota autónomos 2026</td><td>12,000</td><td>€1.00–2.00</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>impuestos autónomos</td><td>4,000</td><td>€1.50–2.50</td><td><span class="pill pill-broad">Broad</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>hacienda autónomos trimestrales</td><td>1,500</td><td>€1.00–1.80</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>ser autónomo por primera vez</td><td>900</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★★</td></tr>
+        <tr><td>cómo hacerse autónomo</td><td>6,000</td><td>€0.80–1.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>declaración renta autónomos</td><td>5,000</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>IRPF autónomos trimestral</td><td>2,000</td><td>€1.50–2.50</td><td><span class="pill pill-phrase">Phrase</span></td><td class="stars">★★☆</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin:1.5rem 0 1rem;font-size:0.9rem;color:var(--muted)"><strong style="color:var(--white)">Tier 3</strong> — Competitor Conquest &nbsp;|&nbsp; Lower volume, highest conversion intent. Budget: 15% of total.</p>
+  <div class="tbl-wrap">
+    <table class="tier3">
+      <thead><tr><th>Keyword (ES)</th><th>Vol/mo</th><th>Est. CPC</th><th>Match Type</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>declarando alternativa</td><td>400</td><td>€2.00–3.00</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+        <tr><td>declarando precio</td><td>600</td><td>€2.00–3.00</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>quipu alternativa autónomos</td><td>200</td><td>€1.50–2.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>mejor que declarando</td><td>150</td><td>€2.50–3.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★★</td></tr>
+        <tr><td>declarando opiniones</td><td>800</td><td>€1.50–2.50</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★☆</td></tr>
+        <tr><td>taxdown alternativa</td><td>300</td><td>€2.00–3.00</td><td><span class="pill pill-exact">Exact</span></td><td class="stars">★★☆</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-red" style="margin-top:1.5rem">
+    <strong>🚫 Mandatory Negatives — Add to ALL campaigns from day 1:</strong><br>
+    gratis · gratuito · empleo · trabajo · contrato · beca · autónomo colaborador · sociedad limitada · SL · plantilla · excel · word · curso · academia · formación · modelo (ropa/moda) · freelancer extranjero · uk · estados unidos · sin papeles · autónomo dependiente
+  </div>
+</div>
+
+<!-- SECTION 3: CAMPAIGNS -->
+<div class="section" id="campaigns">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div><div class="section-title">Campaign Structure</div><div class="section-sub">4 campaigns, 11 ad groups, clear budget allocation</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="campaign">
+    <div class="camp-header">
+      <div><div class="camp-name" style="color:var(--green)">Campaign 1 — Alta Autónomo</div><div class="camp-meta">30% of total budget · Search · Target CPA: €150</div></div>
+      <div class="camp-meta">Goal: New autónomo registrations</div>
+    </div>
+    <div class="adgroup">
+      <div class="ag-name">Ad Group 1.1 — Alta General</div>
+      <div class="kw">[alta autónomo] · [darse de alta autónomo] · [cómo hacerse autónomo] · [hacerse autónomo]</div>
+    </div>
+    <div class="adgroup">
+      <div class="ag-name">Ad Group 1.2 — Tarifa Plana</div>
+      <div class="kw">[tarifa plana autónomos] · [cuota autónomo nuevo] · [80 euros autónomo seguridad social] · [nueva tarifa plana autónomos 2026]</div>
+    </div>
+    <div class="adgroup">
+      <div class="ag-name">Ad Group 1.3 — Primera Vez</div>
+      <div class="kw">[ser autónomo por primera vez] · [autónomo principiante] · [primer trimestre autónomo]</div>
+    </div>
+  </div>
+
+  <div class="campaign">
+    <div class="camp-header">
+      <div><div class="camp-name" style="color:#5b9bd5">Campaign 2 — Gestión Fiscal</div><div class="camp-meta">35% of total budget · Search · Target CPA: €175</div></div>
+      <div class="camp-meta">Goal: Tax management leads</div>
+    </div>
+    <div class="adgroup"><div class="ag-name">Ad Group 2.1 — IVA Trimestral</div><div class="kw">[IVA trimestral autónomos] · [declarar IVA autónomo] · [modelo 303] · [presentar modelo 303]</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 2.2 — IRPF / Renta</div><div class="kw">[IRPF autónomos] · [modelo 130] · [pagos fraccionados autónomos] · [declaración renta autónomos]</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 2.3 — Gestoría General</div><div class="kw">[gestoría autónomos] · [asesoría fiscal autónomos] · [gestor autónomos online] · [gestoría online autónomos]</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 2.4 — Seguridad Social</div><div class="kw">[cuota autónomos 2026] · [seguridad social autónomos] · [RETA autónomos] · [cuota mensual autónomo]</div></div>
+  </div>
+
+  <div class="campaign">
+    <div class="camp-header">
+      <div><div class="camp-name" style="color:var(--purple)">Campaign 3 — Competidores</div><div class="camp-meta">15% of total budget · Search · Target CPA: €140</div></div>
+      <div class="camp-meta">Goal: Competitor switching leads</div>
+    </div>
+    <div class="adgroup"><div class="ag-name">Ad Group 3.1 — vs Declarando</div><div class="kw">[declarando alternativa] · [declarando precio] · [declarando opiniones] · [mejor que declarando]</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 3.2 — Switching Intent</div><div class="kw">[cambiar gestoría autónomos] · [gestoría cara autónomos] · [mala gestoría autónomos]</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 3.3 — vs DIY Software</div><div class="kw">[software autónomos impuestos] · [programa contabilidad autónomos]</div></div>
+  </div>
+
+  <div class="campaign">
+    <div class="camp-header">
+      <div><div class="camp-name" style="color:var(--orange)">Campaign 4 — Remarketing RLSA</div><div class="camp-meta">20% of total budget · Search + Display · Bid adj: +50-75%</div></div>
+      <div class="camp-meta">Goal: Re-engage warm audiences</div>
+    </div>
+    <div class="adgroup"><div class="ag-name">Ad Group 4.1 — Site Visitors 30d</div><div class="kw">All Tier 1 keywords + +50% bid adjustment on audience: Website visitors last 30 days</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 4.2 — Customer Match (Fixcal 50K)</div><div class="kw">Upload Fixcal DB as customer match list · Bid adjustment: +75% · Dedicated copy: "Ya nos conoces. Empieza hoy."</div></div>
+    <div class="adgroup"><div class="ag-name">Ad Group 4.3 — Display Remarketing</div><div class="kw">Audience: Pricing/alta page visitors who didn't convert · Freq cap: 3/day · Sizes: 300×250, 728×90, 320×50</div></div>
+  </div>
+</div>
+
+<!-- SECTION 4: AD COPY -->
+<div class="section" id="copy">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div><div class="section-title">Ad Copy Strategy</div><div class="section-sub">Full RSA copy in Spanish, ready to upload. Pin H1 + H3, leave H2 free to test.</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="alert alert-blue" style="margin-bottom:1.5rem">
+    <strong>RSA rules:</strong> 15 headlines + 4 descriptions per ad. Pin Group A headline to H1, Group C to H3. Leave H2 unpinned. Minimum Ad Strength: GOOD before launch, EXCELLENT within 30 days.
+  </div>
+
+  <div class="rsa-block">
+    <div class="rsa-label">RSA 1 — Alta Autónomo Campaign</div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP A — Brand/Product Hook [PIN to H1]</div>
+      <div class="headline">"Alta de Autónomo Online Hoy"</div>
+      <div class="headline">"Gestoría Online Para Autónomos"</div>
+      <div class="headline">"Candosa: Tu Gestor Personal Online"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP B — Benefit/USP [Free rotation — H2]</div>
+      <div class="headline">"Sin Papeleos. Sin Colas. Sin Estrés."</div>
+      <div class="headline">"Tu Asesor Fiscal Incluido"</div>
+      <div class="headline">"IVA e IRPF Automáticos"</div>
+      <div class="headline">"Tarifa Plana €80/mes SS Incluida"</div>
+      <div class="headline">"Más de 5.000 Autónomos Confían en Nosotros"</div>
+      <div class="headline">"Ahorra Hasta €2.500€ al Año"</div>
+      <div class="headline">"Asesores Reales. Tecnología Real."</div>
+      <div class="headline">"Presenta Trimestral en 2 Clics"</div>
+      <div class="headline">"Sin Sanciones de Hacienda. Garantizado."</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP C — CTA [PIN to H3]</div>
+      <div class="headline">"Empieza Gratis Hoy"</div>
+      <div class="headline">"Pruébalo 30 Días Gratis"</div>
+      <div class="headline">"Reserva Tu Demo Ahora"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">DESCRIPTIONS (4)</div>
+      <div class="desc">"Gestiona tu alta de autónomo, IVA trimestral, IRPF y Seguridad Social en un solo lugar. Sin complicaciones. Empieza hoy."</div>
+      <div class="desc">"¿Harto de tu gestoría? Cambia a Candosa. Asesores reales + tecnología. Tus trimestrales presentadas automáticamente. Alta incluida."</div>
+      <div class="desc">"Tarifa plana de €80/mes en Seguridad Social para nuevos autónomos. Nos encargamos de todo lo demás. Sin letra pequeña."</div>
+      <div class="desc">"Más de 5.000 autónomos confían en Candosa. Pruébalo gratis y comprueba cuánto puedes ahorrar este trimestre."</div>
+    </div>
+  </div>
+
+  <div class="rsa-block">
+    <div class="rsa-label">RSA 2 — IVA / Gestión Fiscal Campaign</div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP A [PIN to H1]</div>
+      <div class="headline">"¿Cuánto Pagas en IVA Este Trimestre?"</div>
+      <div class="headline">"Modelo 303 Sin Errores Garantizado"</div>
+      <div class="headline">"Gestoría Online Para Autónomos"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP B [Free rotation]</div>
+      <div class="headline">"Olvídate de Hacienda. Lo Hacemos Nosotros"</div>
+      <div class="headline">"Trimestrales Presentadas Automáticamente"</div>
+      <div class="headline">"Sin Sanciones. Garantizado."</div>
+      <div class="headline">"IRPF y IVA Sin Estrés"</div>
+      <div class="headline">"Asesor Fiscal Humano Asignado a Ti"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP C [PIN to H3]</div>
+      <div class="headline">"Empieza Antes del 20 de Abril" <span style="color:var(--muted);font-size:11px">[Q1 deadline version]</span></div>
+      <div class="headline">"Prueba Gratis 30 Días" <span style="color:var(--muted);font-size:11px">[evergreen version]</span></div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">DESCRIPTIONS</div>
+      <div class="desc">"Presentamos tu modelo 303, 130 y Renta por ti. Asesor fiscal humano asignado + automatización. Sin colas, sin errores, sin sorpresas."</div>
+      <div class="desc">"Cada trimestre lo mismo: recopilar facturas, calcular, presentar, rezar. Con Candosa, conectas tus facturas y nosotros lo hacemos todo."</div>
+    </div>
+  </div>
+
+  <div class="rsa-block">
+    <div class="rsa-label">RSA 3 — Competitor Campaign (vs Declarando)</div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP A [PIN to H1]</div>
+      <div class="headline">"¿Cansado de Declarando?"</div>
+      <div class="headline">"Alternativa a Declarando"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP B [Free]</div>
+      <div class="headline">"Asesor Humano Asignado a Ti"</div>
+      <div class="headline">"Misma Automatización, Más Atención"</div>
+      <div class="headline">"Cambia Sin Coste Ni Complicaciones"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">GROUP C [PIN to H3]</div>
+      <div class="headline">"Pruébalo Gratis — Sin Permanencia"</div>
+    </div>
+    <div class="headline-group">
+      <div class="hg-name">DESCRIPTIONS</div>
+      <div class="desc">"Declarando es software. Candosa es software + asesor humano que te conoce. Misma automatización, más atención personal."</div>
+      <div class="desc">"Nos ocupamos de migrar todo tu historial fiscal. Sin coste. Sin estrés. Y el primer mes es gratis para que compruebes la diferencia."</div>
+    </div>
+  </div>
+
+  <h3 style="color:var(--green);margin:2rem 0 1rem;font-size:1rem">Ad Extensions — Implement All From Day 1</h3>
+  <div class="card">
+    <div class="ext-row"><div class="ext-type">Sitelinks (8)</div><div class="ext-content">Alta Autónomo Gratis → /alta-autonomo · Precios Sin Sorpresas → /precios · Habla con un Asesor → /contacto · Calculadora Cuota SS → /calculadora · Cómo Funciona → /como-funciona · Opiniones de Clientes → /testimonios · IVA Trimestral Fácil → /iva-trimestral · Empieza Gratis → /prueba-gratis</div></div>
+    <div class="ext-row"><div class="ext-type">Callouts (8)</div><div class="ext-content">✓ Asesores reales · ✓ Sin permanencia · ✓ Alta gratis incluida · ✓ Trimestrales automáticas · ✓ +5.000 autónomos · ✓ Respuesta en &lt;24h · ✓ Sin sorpresas · ✓ Cancela cuando quieras</div></div>
+    <div class="ext-row"><div class="ext-type">Structured Snippets</div><div class="ext-content">Header: Servicios — IVA Trimestral, IRPF, Alta Autónomo, Seguridad Social, Declaración Renta, Facturación, Asesoría Fiscal</div></div>
+    <div class="ext-row"><div class="ext-type">Price Extensions</div><div class="ext-content">Plan Básico desde €XX/mes · Plan Completo desde €XX/mes · Alta Autónomo: Gratis (update with real pricing)</div></div>
+    <div class="ext-row"><div class="ext-type">Promotion (seasonal)</div><div class="ext-content">"1er mes gratis — oferta hasta el 20 de abril" — enable only during Q filing deadline periods</div></div>
+    <div class="ext-row"><div class="ext-type">Call Extension</div><div class="ext-content">Phone number + hours (L-V 9-18h) · Set bid adjustment +20% during call hours</div></div>
+    <div class="ext-row"><div class="ext-type">Lead Form Extension</div><div class="ext-content">"Calcula cuánto puedes ahorrar" → name + email + phone — mobile-only, low-friction lead capture</div></div>
+  </div>
+</div>
+
+<!-- SECTION 5: LANDING PAGES -->
+<div class="section" id="lps">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div><div class="section-title">Landing Page Strategy</div><div class="section-sub">One dedicated LP per campaign type. Zero homepage traffic. Ever.</div></div>
+  </div>
+  <hr class="green">
+  <div class="alert alert-red" style="margin-bottom:1.5rem"><strong>Rule #1:</strong> Every campaign gets a dedicated landing page. No homepage traffic. A/B test each LP from week 1.</div>
+
+  <div class="lp-card">
+    <div class="lp-url">candosa.com/alta-autonomo</div>
+    <div class="lp-title">Alta Autónomo LP</div>
+    <ul class="clean">
+      <li>Hero: "Hazte autónomo hoy. Sin papeleos, sin colas, en 24h."</li>
+      <li><strong>MASSIVE</strong> tarifa plana callout above fold: "€80/mes cuota SS tus primeros 2 años" — make this huge</li>
+      <li>Social proof: "X autónomos dados de alta este mes" (dynamic counter)</li>
+      <li>3-step visual: Nos lo dices → Gestionamos el alta → Eres autónomo</li>
+      <li>CTA: "Quiero darme de alta gratis" → Calendly booking widget above the fold</li>
+      <li>FAQ: ¿Cuánto tarda? ¿Necesito ir a algún sitio? ¿Qué incluye el alta?</li>
+      <li>Trust badges: Hacienda logo, RETA logo, Trustpilot stars</li>
+    </ul>
+  </div>
+
+  <div class="lp-card">
+    <div class="lp-url">candosa.com/iva-trimestral-autonomos</div>
+    <div class="lp-title">IVA Trimestral LP</div>
+    <ul class="clean">
+      <li>Hero: "Tu modelo 303 presentado sin que muevas un dedo"</li>
+      <li>Pain-first: "¿Cada trimestre el mismo estrés? Se acabó."</li>
+      <li><strong>Dynamic deadline counter:</strong> "Plazo Q1: 20 de abril — quedan X días" (JS countdown)</li>
+      <li>Process: 3 steps — Conectas tus facturas / Revisamos / Lo presentamos</li>
+      <li>Risk reversal: "Si hay algún error, lo asumimos nosotros. Garantizado."</li>
+      <li>CTA: "Empieza antes del [fecha]" — date-specific urgency</li>
+    </ul>
+  </div>
+
+  <div class="lp-card">
+    <div class="lp-url">candosa.com/gestoria-online-autonomos</div>
+    <div class="lp-title">Gestoría General LP</div>
+    <ul class="clean">
+      <li>Hero: "La gestoría online para autónomos que sí funciona"</li>
+      <li>3-column comparison: Candosa vs Gestoría Presencial vs Hacerlo Solo</li>
+      <li>Price anchor: "Tu gestoría presencial cobra €80-150/mes. Candosa, desde €XX."</li>
+      <li>Testimonials by profession: fotógrafo, diseñador, consultor, fontanero, programador</li>
+      <li>"Tu asesor asignado" section — photo + name of a real advisor</li>
+      <li>CTA: Calendly booking + WhatsApp button</li>
+    </ul>
+  </div>
+
+  <div class="lp-card">
+    <div class="lp-url">candosa.com/cambia-a-candosa</div>
+    <div class="lp-title">Competitor Switching LP</div>
+    <ul class="clean">
+      <li>Headline: "¿Harto de Declarando? La migración es gratis y en 24h."</li>
+      <li>Migration guarantee: "Trasladamos tu historial fiscal completo. Sin coste. Sin estrés."</li>
+      <li>Feature comparison vs specific competitor</li>
+      <li>30-day money-back guarantee prominently displayed</li>
+      <li>CTA: "Cambia a Candosa hoy" → 1-click booking or trial start</li>
+    </ul>
+  </div>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Universal LP Requirements</h3>
+  <ul class="clean">
+    <li>Load time &lt;2 seconds (Core Web Vitals: LCP &lt;2.5s, CLS &lt;0.1, FID &lt;100ms)</li>
+    <li>Mobile-first design — 65%+ of Spain traffic is mobile</li>
+    <li>Phone number click-to-call in sticky header — always visible</li>
+    <li>Booking widget (Calendly/Cal.com) above the fold on ALL pages</li>
+    <li>GDPR-compliant cookie consent — non-blocking, collect consent properly</li>
+    <li>WhatsApp button — autónomos prefer async communication</li>
+    <li>Spanish only — no bilingual pages (signals non-local)</li>
+    <li>Trust signals: Trustpilot score, client count, gestores colegiados badge</li>
+  </ul>
+</div>
+
+<!-- SECTION 6: BIDDING -->
+<div class="section" id="bidding">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div><div class="section-title">Bidding Strategy</div><div class="section-sub">3-phase approach from data collection to scaled ROAS</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="phase">
+    <div class="phase-title">Phase 1 — Weeks 1-4: Manual CPC + Data Collection</div>
+    <ul class="clean">
+      <li>Do NOT use Smart Bidding until 50+ conversions tracked per campaign</li>
+      <li>Daily budget: €500-800/day total across all campaigns</li>
+      <li>Target CPCs: Tier 1 €2.50-3.50 · Tier 2 €1.50-2.50 · Tier 3 €1.00-2.00</li>
+      <li>Review search terms report weekly — add 10+ negatives every Monday</li>
+      <li>Goal: 50+ tracked conversions before any campaign switches to Smart Bidding</li>
+      <li><strong style="color:var(--red)">DO NOT</strong> use Maximize Clicks or Target Impression Share — these waste budget</li>
+    </ul>
+  </div>
+
+  <div class="phase blue">
+    <div class="phase-title">Phase 2 — Weeks 5-8: Target CPA Smart Bidding</div>
+    <ul class="clean">
+      <li>Switch to tCPA once 50+ conversions in 30-day window per campaign</li>
+      <li>Campaign 1 (Alta): tCPA €150 — high intent, lower friction</li>
+      <li>Campaign 2 (Fiscal): tCPA €175 — needs education, longer cycle</li>
+      <li>Campaign 3 (Competitor): tCPA €140 — already comparing, highest intent</li>
+      <li>Campaign 4 (RLSA): tCPA €120 — warm audience, converts cheaper</li>
+      <li>If CPA spikes >20% above target for 7 days, revert to manual CPC</li>
+      <li>Learning phase: 7-10 days per campaign — do not touch during this period</li>
+    </ul>
+  </div>
+
+  <div class="phase orange">
+    <div class="phase-title">Phase 3 — Weeks 9-12: Target ROAS + Scaling</div>
+    <ul class="clean">
+      <li>Switch to tROAS only after offline conversion import is live and 30-day data is clean</li>
+      <li>Initial tROAS: 250% (conservative) → target 300% by week 12</li>
+      <li>Scale budget: +20% per week maximum while tROAS target holds</li>
+      <li><strong style="color:var(--green)">Critical unlock:</strong> Import Jesús + Alejandro manual sales as offline conversions — reveals true ROAS ~4.0-4.5×</li>
+    </ul>
+  </div>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Bid Adjustments</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Adjustment</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Mobile devices</td><td style="color:var(--green);font-weight:700">+10%</td><td>Spain is mobile-heavy; autónomos research on phone</td></tr>
+        <tr><td>Tablet</td><td style="color:var(--red);font-weight:700">−20%</td><td>Low conversion rate on tablets</td></tr>
+        <tr><td>Mon-Fri 8am-7pm</td><td style="color:var(--green);font-weight:700">+15%</td><td>Business hours — autónomos actively managing work</td></tr>
+        <tr><td>Sat 9am-1pm</td><td style="color:var(--green);font-weight:700">+5%</td><td>Weekend research window</td></tr>
+        <tr><td>Sun + Nights</td><td style="color:var(--red);font-weight:700">−30%</td><td>Low commercial intent</td></tr>
+        <tr><td>Site visitors (RLSA 30d)</td><td style="color:var(--green);font-weight:700">+50%</td><td>Already shown interest in Candosa</td></tr>
+        <tr><td>Customer Match (Fixcal 50K)</td><td style="color:var(--green);font-weight:700">+75%</td><td>Highest-intent warm audience — already identified as autónomo</td></tr>
+        <tr><td>Converted customers</td><td style="color:var(--red);font-weight:700">EXCLUDE</td><td>Don't spend acquisition budget on existing clients</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 7: CALENDAR -->
+<div class="section" id="calendar">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div><div class="section-title">Seasonal Calendar</div><div class="section-sub">Spain's tax calendar creates predictable demand spikes — plan budget 2-3 weeks ahead</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="cal-grid">
+    <div class="cal-month high">
+      <div class="cal-name">January</div>
+      <div class="cal-modifier up">+40%</div>
+      <div class="cal-event">Q4 IVA deadline Jan 20</div>
+      <div class="cal-detail">"Presenta tu IVA del Q4 a tiempo" + New year alta spike</div>
+    </div>
+    <div class="cal-month">
+      <div class="cal-name">February</div>
+      <div class="cal-modifier base">Baseline</div>
+      <div class="cal-event">Renta preview begins</div>
+      <div class="cal-detail">Brand awareness + "¿Sabes lo que pagarás en la Renta?"</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">March</div>
+      <div class="cal-modifier up">+20%</div>
+      <div class="cal-event">Renta ramp + Q1 IVA approaching</div>
+      <div class="cal-detail">Renta preview + Q1 IVA preparation messaging</div>
+    </div>
+    <div class="cal-month peak" style="border-width:2px">
+      <div class="cal-name">April ⭐⭐⭐</div>
+      <div class="cal-modifier up">+50%</div>
+      <div class="cal-event">Q1 IVA (Apr 20) + Renta season starts</div>
+      <div class="cal-detail">HIGHEST PRIORITY — run dual campaign: IVA urgency + Renta lead gen</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">May</div>
+      <div class="cal-modifier up">+25%</div>
+      <div class="cal-event">Renta season ongoing</div>
+      <div class="cal-detail">"Presentamos tu Renta" + upsell to full gestión plan</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">June</div>
+      <div class="cal-modifier up">+35%</div>
+      <div class="cal-event">Renta deadline Jun 30</div>
+      <div class="cal-detail">"Último mes para presentar la Renta" — final push</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">July ⭐⭐</div>
+      <div class="cal-modifier up">+35%</div>
+      <div class="cal-event">Q2 IVA deadline Jul 20</div>
+      <div class="cal-detail">"Presenta el IVA antes de irte de vacaciones"</div>
+    </div>
+    <div class="cal-month low">
+      <div class="cal-name">August</div>
+      <div class="cal-modifier down">−40%</div>
+      <div class="cal-event">Spain shuts down</div>
+      <div class="cal-detail">Brand + remarketing only. Lower bids, maintain visibility.</div>
+    </div>
+    <div class="cal-month">
+      <div class="cal-name">September</div>
+      <div class="cal-modifier up">+15%</div>
+      <div class="cal-event">Back to work + alta season</div>
+      <div class="cal-detail">"Vuelta al trabajo como autónomo" — new autónomos starting</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">October ⭐⭐</div>
+      <div class="cal-modifier up">+35%</div>
+      <div class="cal-event">Q3 IVA deadline Oct 20</div>
+      <div class="cal-detail">Q3 IVA urgency + autumn alta season (dual campaign)</div>
+    </div>
+    <div class="cal-month">
+      <div class="cal-name">November</div>
+      <div class="cal-modifier up">+20%</div>
+      <div class="cal-event">Gestoria switching season</div>
+      <div class="cal-detail">"Cambia de gestoría antes de enero. Sin coste."</div>
+    </div>
+    <div class="cal-month high">
+      <div class="cal-name">December</div>
+      <div class="cal-modifier up">+30%</div>
+      <div class="cal-event">Year-end + Q4 IVA preview</div>
+      <div class="cal-detail">"Empieza 2027 con Candosa" + Q4 preparation</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: REMARKETING -->
+<div class="section" id="remarketing">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div><div class="section-title">Remarketing &amp; Audience Strategy</div><div class="section-sub">RLSA, Customer Match, Display sequences</div></div>
+  </div>
+  <hr class="green">
+
+  <h3 style="color:var(--green);margin-bottom:0.75rem;font-size:1rem">RLSA — Search Remarketing Lists</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Audience</th><th>Bid Adj</th><th>Ad Copy Angle</th></tr></thead>
+      <tbody>
+        <tr><td>All site visitors (30d)</td><td style="color:var(--green);font-weight:700">+50%</td><td>Standard — elevated bids, same copy</td></tr>
+        <tr><td>Pricing page visitors</td><td style="color:var(--green);font-weight:700">+75%</td><td>Emphasize value/price — "Sin permanencia. Cancela cuando quieras."</td></tr>
+        <tr><td>Alta page (no convert)</td><td style="color:var(--green);font-weight:700">+75%</td><td>"Vuelve y completa tu alta — seguimos aquí"</td></tr>
+        <tr><td>Blog readers</td><td style="color:var(--green);font-weight:700">+20%</td><td>Educational — awareness-stage</td></tr>
+        <tr><td>Form abandoners</td><td style="color:var(--green);font-weight:700">+100%</td><td>"Retoma donde lo dejaste — tu alta te está esperando"</td></tr>
+        <tr><td>Converted customers</td><td style="color:var(--red);font-weight:700">EXCLUDE</td><td>No acquisition spend on existing clients</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Customer Match — Fixcal 50K Database ⚡</h3>
+  <div class="alert alert-green" style="margin-bottom:1rem">This is Candosa's biggest competitive advantage. 50,000 identified Spanish autónomos — no other competitor has this list.</div>
+  <ul class="clean">
+    <li>Upload Fixcal DB as Customer Match list in Google Ads (CSV: email, phone, first name)</li>
+    <li>Expected match rate: 40-60% → 20,000-30,000 matched users</li>
+    <li>Apply to all campaigns with +75% bid adjustment</li>
+    <li>Dedicated ad copy: "Ya conoces Candosa. Empieza hoy — primer mes gratis."</li>
+    <li>Segment by email domain if possible (Gmail vs corporate) for bid differentiation</li>
+    <li>Refresh list monthly — upload updated CSV each month</li>
+    <li>Mirror same list to Meta Ads for cross-channel remarketing</li>
+  </ul>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Display Remarketing Sequence</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Ad Angle</th><th>Creative Focus</th></tr></thead>
+      <tbody>
+        <tr><td>Day 1-3</td><td>Brand Awareness</td><td>"Candosa: La gestoría online para autónomos" — introduce/remind</td></tr>
+        <tr><td>Day 4-7</td><td>Social Proof</td><td>Testimonial creative — "5.000 autónomos ya confían en nosotros"</td></tr>
+        <tr><td>Day 8-14</td><td>Offer</td><td>"Pruébalo gratis. Primer mes sin coste." — create urgency</td></tr>
+        <tr><td>Day 15-30</td><td>Deadline</td><td>"El próximo trimestral es el [date]. ¿Lo tienes cubierto?" — seasonal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">Frequency cap: 3 impressions/user/day · Sizes needed: 300×250, 728×90, 320×50, 160×600, 300×600</p>
+</div>
+
+<!-- SECTION 9: TRACKING -->
+<div class="section" id="tracking">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div><div class="section-title">Conversion Tracking Setup</div><div class="section-sub">Full tracking stack — online and offline</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Conversion Action</th><th>Type</th><th>Proxy Value</th><th>Count</th></tr></thead>
+      <tbody>
+        <tr><td>Demo/call booked (Calendly)</td><td>Website</td><td>€80</td><td>One</td></tr>
+        <tr><td>Contact form submit</td><td>Website</td><td>€40</td><td>One</td></tr>
+        <tr><td>Phone call >60 seconds</td><td>Phone call</td><td>€60</td><td>One</td></tr>
+        <tr><td>Trial/signup started</td><td>Website</td><td>€100</td><td>One</td></tr>
+        <tr class="budget-highlight"><td>⚡ OFFLINE: Signed contract (Jesús/Alejandro)</td><td>Import</td><td>Actual MRR × LTV</td><td>One</td></tr>
+        <tr class="budget-highlight"><td>⚡ OFFLINE: Paid invoice</td><td>Import</td><td>Actual invoice value</td><td>One</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-red" style="margin:1rem 0">
+    <strong>⚡ Offline Conversion Import — Highest Priority Task</strong><br>
+    This single fix reveals true ROAS of ~4.0-4.5× vs reported 2.10. It changes every bidding and scaling decision. Do this before re-launching campaigns.
+  </div>
+
+  <h3 style="color:var(--green);margin-bottom:0.75rem;font-size:1rem">Offline Conversion Import Process</h3>
+  <ul class="clean">
+    <li><strong>Step 1:</strong> Add gclid URL parameter to all ad landing pages — store GCLID in CRM on lead creation</li>
+    <li><strong>Step 2:</strong> When Jesús/Alejandro close a deal, export CSV: GCLID · Conversion Time · Value · Name</li>
+    <li><strong>Step 3:</strong> Upload CSV → Google Ads → Tools → Conversions → Upload → Offline Conversions</li>
+    <li><strong>Step 4:</strong> Initially weekly manual upload; automate via Google Ads API once access approved</li>
+  </ul>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Tag Implementation Checklist</h3>
+  <ul class="clean">
+    <li>Google Tag (gtag.js) on all pages — fire from GTM, not hardcoded</li>
+    <li>Conversion linker tag — essential for cross-domain tracking and Safari ITP</li>
+    <li>Enhanced Conversions — collect hashed email/phone on form submits</li>
+    <li>Google Ads remarketing tag with dynamic values (page_type, user_type)</li>
+    <li>Import Google Ads conversions into GA4 as custom events</li>
+    <li>Enable auto-tagging in Google Ads account settings</li>
+    <li>Test everything with Google Tag Assistant before going live</li>
+  </ul>
+</div>
+
+<!-- SECTION 10: LAUNCH PLAN -->
+<div class="section" id="plan">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div><div class="section-title">90-Day Launch Plan</div><div class="section-sub">From paused → €50K/month profitable spend. Do not advance without completing each phase gate.</div></div>
+  </div>
+  <hr class="green">
+
+  <div class="week">
+    <div class="week-title">WEEK 1-2 — Foundation (Pre-launch)</div>
+    <div class="task">Implement Google Tag + conversion tracking on all pages (test with Tag Assistant)</div>
+    <div class="task">Store GCLID on all lead form submissions in CRM</div>
+    <div class="task">Build all 4 dedicated landing pages — NOT homepage</div>
+    <div class="task">Upload Fixcal 50K database as Customer Match list</div>
+    <div class="task">Create all remarketing audience lists (need 30 days to populate — start NOW)</div>
+    <div class="task">Write all RSA copy (15 headlines × 4 descriptions per ad group)</div>
+    <div class="task">Set up all extensions (sitelinks, callouts, structured snippets, price, call)</div>
+    <div class="task">Build campaign structure: 4 campaigns, all ad groups, all negative keywords</div>
+    <div class="task">Set up Google Tag Manager container — all tracking through GTM</div>
+    <div class="task">Configure: Spain only, Spanish language, Search Network only (campaigns 1-3)</div>
+    <div class="task">Set conversion window: 30 days (autónomos research before deciding)</div>
+  </div>
+
+  <div class="week blue">
+    <div class="week-title">WEEK 3-4 — Launch (Manual CPC)</div>
+    <div class="task">Launch all 4 campaigns on Manual CPC</div>
+    <div class="task">Day 1 budget: €200/day per campaign (€800/day total)</div>
+    <div class="task">Monitor search terms report daily — add 10+ negatives per day in week 1</div>
+    <div class="task">Check for unexpected broad match expansion — pause irrelevant ad groups</div>
+    <div class="task">Review Quality Score — anything &lt;5 needs ad/LP relevance fix</div>
+    <div class="task">Monitor CTR: target >5% for Tier 1 exact match keywords</div>
+    <div class="task">Fix any LP load speed issues — target &lt;2s (use PageSpeed Insights)</div>
+    <div class="task">First offline conversion upload: any deals closed in week 3-4</div>
+  </div>
+
+  <div class="week orange">
+    <div class="week-title">WEEK 5-8 — Optimise + Transition to Smart Bidding</div>
+    <div class="task">Transition campaigns with 50+ conversions to tCPA (see Phase 2 targets above)</div>
+    <div class="task">Identify top 20% of keywords driving 80% of conversions — increase bids</div>
+    <div class="task">Pause keywords with >50 clicks and zero conversions</div>
+    <div class="task">A/B test landing pages — start with headline variations on /alta-autonomo</div>
+    <div class="task">Launch Display Remarketing (audiences should now have >1K users)</div>
+    <div class="task">Scale daily budget to €1,200-1,500/day as tCPA stabilises</div>
+    <div class="task">Add seasonal overlays if Q filing deadline approaches — run countdown ads</div>
+    <div class="task">Monthly offline conversion upload — automate if volume justifies</div>
+    <div class="task">Review competitor Auction Insights — identify which competitors you're beating</div>
+  </div>
+
+  <div class="week">
+    <div class="week-title">WEEK 9-12 — Scale to €50K/month</div>
+    <div class="task">Transition to tROAS at 250% — only after offline conversions are flowing</div>
+    <div class="task">Scale budget: +20%/week as long as tROAS ≥ target</div>
+    <div class="task">Path: Week 9 €10K/wk → Week 10 €12K → Week 11 €14.4K → Week 12 €50K/mo</div>
+    <div class="task">Launch Performance Max campaign for scale (complement, not replace Search)</div>
+    <div class="task">Expand to new keyword themes surfaced from search terms data</div>
+    <div class="task">Build lookalike audiences from converted customers for Display</div>
+    <div class="task">Consider YouTube ads for upper-funnel autónomo awareness (Q2 Renta season)</div>
+    <div class="task">Monthly strategy review: ROAS by campaign, keyword, audience, device</div>
+  </div>
+
+  <h3 style="color:var(--green);margin:1.5rem 0 0.75rem;font-size:1rem">Budget Ramp-Up Plan</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Week</th><th>Daily Budget</th><th>Monthly Run Rate</th><th>Target ROAS</th></tr></thead>
+      <tbody>
+        <tr><td>Manual CPC</td><td>1-2</td><td>€800/day</td><td>~€16,000</td><td>Track only</td></tr>
+        <tr><td>Manual CPC</td><td>3-4</td><td>€800/day</td><td>~€16,000</td><td>Track only</td></tr>
+        <tr><td>tCPA Transition</td><td>5-6</td><td>€1,000/day</td><td>~€20,000</td><td>2.5×</td></tr>
+        <tr><td>tCPA Optimise</td><td>7-8</td><td>€1,200/day</td><td>~€25,000</td><td>2.8×</td></tr>
+        <tr><td>tROAS Launch</td><td>9-10</td><td>€1,500/day</td><td>~€33,000</td><td>3.0×</td></tr>
+        <tr><td>Scale</td><td>11</td><td>€1,800/day</td><td>~€40,000</td><td>3.0×</td></tr>
+        <tr class="budget-highlight"><td>Full Scale</td><td>12+</td><td>€2,300+/day</td><td>€50,000+</td><td>3.0×+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-red" style="margin-top:1rem">
+    <strong>⚡ Critical path:</strong> Offline conversion import must be live by Week 5. Without it, Smart Bidding optimises against incomplete data and every scaling decision is based on a fraction of true revenue. This is the #1 priority technical task.
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Prepared by JClaw · Candosa Google Ads PPC Strategy 2026 · Confidential · Do not distribute
+</footer>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
 </body>
 </html>
